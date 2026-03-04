@@ -1,0 +1,322 @@
+{
+  "info": {
+    "name": "FórumHub API",
+    "description": "Collection de testes para API FórumHub",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Tópicos",
+      "item": [
+        {
+          "name": "Criar Tópico",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Dúvida sobre Spring Security\",\n  \"mensagem\": \"Como implementar autenticação JWT em Spring Boot?\",\n  \"autorId\": 1,\n  \"cursoId\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/topicos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "topicos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar Todos os Tópicos",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/topicos?page=0&size=10",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "topicos"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar Tópicos por Curso",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/topicos?nomeCurso=Spring Boot 3",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "topicos"
+              ],
+              "query": [
+                {
+                  "key": "nomeCurso",
+                  "value": "Spring Boot 3"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar Tópicos por Ano",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/topicos?ano=2024",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "topicos"
+              ],
+              "query": [
+                {
+                  "key": "ano",
+                  "value": "2024"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Obter Tópico por ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/topicos/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "topicos",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atualizar Tópico",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Dúvida sobre Spring Security - RESOLVIDO\",\n  \"mensagem\": \"Como implementar autenticação JWT em Spring Boot? Já encontrei a solução!\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/topicos/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "topicos",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Deletar Tópico",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "http://localhost:8080/api/topicos/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "topicos",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Testes de Erro",
+      "item": [
+        {
+          "name": "Tópico Duplicado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Dúvida sobre Spring Security\",\n  \"mensagem\": \"Como implementar autenticação JWT em Spring Boot?\",\n  \"autorId\": 2,\n  \"cursoId\": 2\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/topicos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "topicos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Campo Obrigatório Faltando",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Teste\",\n  \"autorId\": 1,\n  \"cursoId\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/topicos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "topicos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Usuário Não Encontrado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Teste com usuário inválido\",\n  \"mensagem\": \"Mensagem de teste aqui com mais de dez caracteres\",\n  \"autorId\": 999,\n  \"cursoId\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/topicos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "topicos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tópico Não Encontrado (GET)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/topicos/999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "topicos",
+                "999"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tópico Não Encontrado (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Teste\",\n  \"mensagem\": \"Mensagem de teste aqui\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/topicos/999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "topicos",
+                "999"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
